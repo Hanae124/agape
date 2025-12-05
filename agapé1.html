@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agapé - Studio Yoga & Bien-être à Balma</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a6c6f;
+            --secondary: #e48b3d;
+            --light: #fef5ed;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: rgb(226, 231, 226);
+        }
+        
+        /* Pages - masquées par défaut */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Navigation active */
+        .nav-link.active {
+            font-weight: bold !important;
+            color: var(--primary) !important;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        /* Logo et nom */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .company-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .eco-badge {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+        }
+        
+        /* Hero sections */
+        .hero {
+            background: linear-gradient(rgba(82, 138, 71, 0.9), rgba(82, 138, 71, 0.8));
+            color: white;
+            padding: 5rem 0;
+        }
+        
+        /* Cards */
+        .service-card {
+            border: none;
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .differentiation-card {
+            background: white;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        /* Price styling */
+        .price-tag {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        /* Avantages */
+        .avantage-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        /* Transport icons */
+        .transport-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* Contact info cards */
+        .contact-info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        /* Ateliers cards */
+        .atelier-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        
+        .atelier-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .atelier-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .company-name {
+                font-size: 1.4rem;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-white bg-white shadow-sm sticky-top">
+        <div class="container">
+            <div class="logo-container">
+                <img src="logo.jpeg" 
+                     alt="Logo Agapé - Studio de bien-être à Balma"
+                     class="rounded-circle"
+                     width="50"
+                     height="50"
+                     loading="lazy">
+                <div>
+                    <div class="company-name">Agapé</div>
+                    <span class="badge bg-success eco-badge">Éco-responsable</span>
+                </div>
+            </div>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="showPage('accueil')">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('projet')">Notre Projet</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('ateliers')">Ateliers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('contact')">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== PAGE 1: ACCUEIL ==================== -->
+    <div id="accueil" class="page active">
+        <section class="hero">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-4">
+                        <h1 class="display-5 fw-bold mb-4">Agapé - Le bien-être à Balma</h1>
+                        <p class="lead mb-4">
+                            Premier espace qui mélange culture, bien manger et sport. 
+                            Découvrez une nouvelle approche du bien-être à Toulouse.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="#" class="btn btn-light btn-lg px-4" onclick="showPage('projet')">Notre concept</a>
+                            <a href="#" class="btn btn-outline-light btn-lg px-4" onclick="showPage('ateliers')">Nos ateliers</a>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-8 mt-4 mt-lg-0">
+                        <img src="yoyo.avif" 
+                             alt="Intérieur du studio Agapé à Balma"
+                             class="img-fluid rounded shadow-lg w-100"
+                             style="height: 500px; object-fit: cover;"
+                             loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container py-4">
+                <h2 class="text-center mb-5 display-5 fw-bold text-success">Nos Activités</h2>
+                
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card service-card h-100 p-4 text-center">
+                            <h3 class="h4 mb-3">Yoga & Pilates</h3>
+                            <p>Séances adaptées tous niveaux</p>
+                            <div class="price-tag mt-3">15€ - 25€</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card service-card h-100 p-4 text-center">
+                            <h3 class="h4 mb-3">Méditation & Reiki</h3>
+                            <p>Relaxation et bien-être mental</p>
+                            <div class="price-tag mt-3">12€ - 35€</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card service-card h-100 p-4 text-center">
+                            <h3 class="h4 mb-3">Bar à snacks locaux</h3>
+                            <p>Produits 100% régionaux</p>
+                            <div class="price-tag mt-3">3€ - 25€</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card service-card h-100 p-4 text-center">
+                            <h3 class="h4 mb-3">Ateliers Toulouse</h3>
+                            <p>Découverte de la ville rose</p>
+                            <div class="price-tag mt-3">Variable</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 bg-light">
+            <div class="container py-4">
+                <h2 class="text-center mb-5 display-5 fw-bold text-success">Notre Philosophie</h2>
+                
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="text-center p-4">
+                            <div class="display-6 mb-3"></div>
+                            <h3 class="h4 mb-3">Culture & Sport</h3>
+                            <p>Mélange unique d'activités physiques et culturelles pour un épanouissement complet</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="text-center p-4">
+                            <div class="display-6 mb-3"></div>
+                            <h3 class="h4 mb-3">Bien Manger Local</h3>
+                            <p>Snack-bar avec produits 100% régionaux, circuits courts et saisonniers</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="text-center p-4">
+                            <div class="display-6 mb-3"></div>
+                            <h3 class="h4 mb-3">Communauté</h3>
+                            <p>Création de liens entre habitants, familles et étudiants de la région</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== PAGE 2: NOTRE PROJET ==================== -->
+    <div id="projet" class="page">
+        <section class="py-5">
+            <div class="container py-4">
+                <h1 class="display-4 fw-bold text-center mb-5 text-primary">Notre Concept Unique</h1>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-10 mx-auto">
+                        <div class="text-center mb-4">
+                            <p class="lead">
+                                Agapé réinvente le bien-être en combinant activité physique, découverte culturelle 
+                                et alimentation saine dans un seul espace convivial.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notre approche -->
+                <div class="row mb-5">
+                    <div class="col-lg-8 mx-auto">
+                        <h2 class="text-center mb-4"> Une Approche Holistique</h2>
+                        
+                        <div class="avantage-item">
+                            <h4 class="h5"> Sport & Culture Unis</h4>
+                            <p class="mb-0">Nous brisons les frontières entre activité physique et exploration culturelle. 
+                            Après une séance de yoga, découvrez un lieu historique de Toulouse ou participez à un atelier artistique.</p>
+                        </div>
+                        
+                        <div class="avantage-item">
+                            <h4 class="h5">Alimentation Consciente</h4>
+                            <p class="mb-0">Notre snack-bar propose exclusivement des produits locaux et de saison. 
+                            Chaque plat raconte une histoire de notre région et contribue à l'économie locale.</p>
+                        </div>
+                        
+                        <div class="avantage-item">
+                            <h4 class="h5">Toulouse au Cœur</h4>
+                            <p class="mb-0">Nous organisons régulièrement des ateliers de découverte de Toulouse 
+                            pour créer du lien entre les habitants et redécouvrir la ville rose sous un nouveau jour.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ce qui nous rend unique -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <h2 class="text-center mb-4"> Ce Qui Nous Rend Unique</h2>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="differentiation-card p-4 h-100 text-center">
+                            <div class="display-6 mb-3"></div>
+                            <h3 class="h4 mb-3">Mixité Culturelle</h3>
+                            <p>Yoga + découverte patrimoine + ateliers artistiques = bien-être complet</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="differentiation-card p-4 h-100 text-center">
+                            <div class="display-6 mb-3"></div>
+                            <h3 class="h4 mb-3">Pour Tous</h3>
+                            <p>Familles, étudiants, seniors - chacun trouve sa place dans notre communauté</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="differentiation-card p-4 h-100 text-center">
+                            <div class="display-6 mb-3"></div>
+                            <h3 class="h4 mb-3">Innovation</h3>
+                            <p>Premier espace à Toulouse à mixer sport, culture et alimentation locale</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="differentiation-card p-4 h-100 text-center">
+                            <div class="display-6 mb-3"></div>
+                            <h3 class="h4 mb-3">Communauté</h3>
+                            <p>Création de liens authentiques entre les Toulousains</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo du studio -->
+                <div class="text-center mt-5">
+    <div class="d-flex justify-content-center">
+        <img src="stto.jpg" 
+             alt="Intérieur du studio Agapé - Espace moderne et lumineux à Balma" 
+             class="img-fluid rounded shadow-lg" 
+             style="max-height: 300px; width: auto; object-fit: contain;">
+    </div>
+    <p class="mt-3 text-muted">Notre espace polyvalent à Balma - Conçu pour le sport, la détente et les rencontres</p>
+</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== PAGE 3: ATELIERS ==================== -->
+    <div id="ateliers" class="page">
+        <section class="py-5">
+            <div class="container py-4">
+                <h1 class="display-4 fw-bold text-center mb-5 text-primary">Ateliers & Découvertes</h1>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-10 mx-auto text-center">
+                        <p class="lead">
+                            Découvrez Toulouse autrement à travers nos ateliers uniques qui combinent bien-être, 
+                            culture et gastronomie. Une manière originale de rencontrer d'autres Toulousains.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Ateliers proposés -->
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="atelier-card shadow-sm">
+                            <div class="bg-primary text-white p-4 text-center">
+                                <h3 class="h4 mb-0">Yoga & Patrimoine</h3>
+                            </div>
+                            <div class="p-4">
+                                <p>Séance de yoga suivie d'une visite guidée d'un monument historique de Toulouse.</p>
+                                <ul class="mb-3">
+                                    <li>Capitole + yoga sur la place</li>
+                                    <li>Basilique Saint-Sernin + méditation</li>
+                                    <li>Jardin Japonais + yoga zen</li>
+                                </ul>
+                                <div class="price-tag">À partir de 25€</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-4">
+                        <div class="atelier-card shadow-sm">
+                            <div class="bg-secondary text-white p-4 text-center">
+                                <h3 class="h4 mb-0">Méditation & Art</h3>
+                            </div>
+                            <div class="p-4">
+                                <p>Ateliers créatifs combinés à des séances de méditation pleine conscience.</p>
+                                <ul class="mb-3">
+                                    <li>Peinture intuitive + méditation</li>
+                                    <li>Photographie urbaine + marche méditative</li>
+                                    <li>Écriture créative + relaxation</li>
+                                </ul>
+                                <div class="price-tag">À partir de 20€</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-4">
+                        <div class="atelier-card shadow-sm">
+                            <div class="bg-success text-white p-4 text-center">
+                                <h3 class="h4 mb-0">Dégustation Locale</h3>
+                            </div>
+                            <div class="p-4">
+                                <p>Rencontre avec des producteurs régionaux et dégustation de produits du terroir.</p>
+                                <ul class="mb-3">
+                                    <li>Fromages des Pyrénées</li>
+                                    <li>Vins de Gaillac</li>
+                                    <li>Produits bio de Balma</li>
+                                    <li>Ateliers cuisine healthy</li>
+                                </ul>
+                                <div class="price-tag">À partir de 15€</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Calendrier -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <h2 class="text-center mb-4">Prochains Événements</h2>
+                        <div class="table-responsive">
+                            <table class="table table-hover bg-white">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Atelier</th>
+                                        <th>Description</th>
+                                        <th>Tarif</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Samedi 15</td>
+                                        <td>Yoga au Capitole</td>
+                                        <td>Séance matinale suivie de petit-déjeuner local</td>
+                                        <td class="price-tag">28€</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dimanche 16</td>
+                                        <td>Marche Méditative</td>
+                                        <td>Découverte des bords de Garonne en pleine conscience</td>
+                                        <td class="price-tag">18€</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Samedi 22</td>
+                                        <td>Atelier Producteurs</td>
+                                        <td>Rencontre avec 5 producteurs de la région + dégustation</td>
+                                        <td class="price-tag">22€</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dimanche 23</td>
+                                        <td>Peinture & Relaxation</td>
+                                        <td>Atelier créatif combiné à des exercices de respiration</td>
+                                        <td class="price-tag">25€</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pourquoi nos ateliers -->
+                <div class="row">
+                    <div class="col-lg-10 mx-auto">
+                        <h2 class="text-center mb-4">Pourquoi Nos Ateliers ?</h2>
+                        
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="bg-white p-4 rounded shadow-sm h-100">
+                                    <h4 class="h5 mb-3"> Redécouvrir Toulouse</h4>
+                                    <p class="mb-0">Nous vous proposons de voir Toulouse sous un angle nouveau, 
+                                    en combinant activité physique et exploration culturelle.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="bg-white p-4 rounded shadow-sm h-100">
+                                    <h4 class="h5 mb-3"> Rencontrer des Gens</h4>
+                                    <p class="mb-0">Nos ateliers sont conçus pour créer du lien entre participants, 
+                                    familles, étudiants et habitants de différents quartiers.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="bg-white p-4 rounded shadow-sm h-100">
+                                    <h4 class="h5 mb-3"> Soutenir le Local</h4>
+                                    <p class="mb-0">Chaque atelier met en valeur les producteurs, artistes 
+                                    et artisans de notre belle région Occitanie.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="bg-white p-4 rounded shadow-sm h-100">
+                                    <h4 class="h5 mb-3"> Bien-être Complet</h4>
+                                    <p class="mb-0">Nous croyons au bien-être global : corps sain, esprit curieux 
+                                    et alimentation consciente.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CTA -->
+                <div class="text-center mt-5">
+                    <a href="#" class="btn btn-primary btn-lg" onclick="showPage('contact')">S'inscrire à un atelier</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== PAGE 4: CONTACT ==================== -->
+    <div id="contact" class="page">
+        <section class="py-5">
+            <div class="container py-4">
+                <h1 class="display-4 fw-bold text-center mb-5 text-primary">Contact & Infos Pratiques</h1>
+                
+                <div class="row">
+                    <div class="col-lg-6 mb-5">
+                        <!-- Informations de contact -->
+                        <div class="contact-info-card mb-4">
+                            <h2 class="h3 mb-4"> Nous Contacter</h2>
+                            
+                            <div class="mb-4">
+                                <h3 class="h5 mb-3">Agapé - Espace Bien-être & Culture</h3>
+                                <p class="mb-2">
+                                    <strong> Adresse :</strong><br>
+                                    Rue Le Corbusier<br>
+                                    31130 Balma
+                                </p>
+                                <p class="mb-2">
+                                    <strong> Téléphone :</strong><br>
+                                    05 04 15 12 61
+                                </p>
+                                <p class="mb-0">
+                                    <strong>Email :</strong><br>
+                                    agape-entre@gmail.com
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Horaires -->
+                        <div class="contact-info-card">
+                            <h2 class="h3 mb-4">Horaires</h2>
+                            
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Activités & Ateliers</strong></td>
+                                        <td>Sur réservation</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Snack-bar</strong></td>
+                                        <td>10h - 18h tous les jours</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Accueil</strong></td>
+                                        <td>Lun-Sam : 9h-20h</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            
+                            <div class="alert alert-info mt-3">
+                                <p class="mb-0">
+                                    <strong>Conseil :</strong> Réservez à l'avance pour les ateliers et séances, 
+                                    surtout le week-end.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6 mb-5">
+                        <!-- Formulaire -->
+                        <div class="contact-info-card">
+                            <h2 class="h3 mb-4">Demande d'information</h2>
+                            
+                            <form id="contactForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Nom *</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Prénom *</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Email *</label>
+                                        <input type="email" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Téléphone</label>
+                                        <input type="tel" class="form-control">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Vous êtes intéressé par *</label>
+                                    <select class="form-select" required>
+                                        <option value="">Choisir...</option>
+                                        <option value="atelier">Un atelier découverte</option>
+                                        <option value="yoga">Les cours de yoga/pilates</option>
+                                        <option value="meditation">Méditation & Reiki</option>
+                                        <option value="snack">Le snack-bar local</option>
+                                        <option value="autre">Autre demande</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Message *</label>
+                                    <textarea class="form-control" rows="5" required placeholder="Parlez-nous de vos attentes..."></textarea>
+                                </div>
+                                
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="newsletter">
+                                    <label class="form-check-label" for="newsletter">
+                                        Je souhaite recevoir le programme des ateliers
+                                    </label>
+                                </div>
+                                
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5">Envoyer</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== FOOTER COMMUN ==================== -->
+    <footer>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <div class="d-flex align-items-center">
+                        <img src="logo.jpeg" alt="Logo Agapé" class="rounded-circle me-3" style="width: 50px; height: 50px;">
+                        <div>
+                            <div class="text-white fw-bold">Agapé - Espace Bien-être & Culture</div>
+                            <small class="text-white-50">Sport, culture et bien manger à Toulouse</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-1">
+                        <a href="#" class="text-white text-decoration-none me-3" onclick="showPage('accueil')">Accueil</a>
+                        <a href="#" class="text-white text-decoration-none me-3" onclick="showPage('projet')">Notre concept</a>
+                        <a href="#" class="text-white text-decoration-none" onclick="showPage('ateliers')">Ateliers</a>
+                    </p>
+                    <p class="text-white-50 small mb-0">
+                        © 2023 Agapé - Rue Le Corbusier, 31130 Balma<br>
+                        05 04 15 12 61 - agape-entre@gmail.com
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Fonction pour afficher une page et masquer les autres
+        function showPage(pageId) {
+            // Masquer toutes les pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Afficher la page demandée
+            document.getElementById(pageId).classList.add('active');
+            
+            // Mettre à jour la navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Activer le lien correspondant
+            document.querySelector(`.nav-link[onclick="showPage('${pageId}')"]`).classList.add('active');
+            
+            // Scroll vers le haut
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            return false;
+        }
+        
+        // Gestion du formulaire de contact
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre message ! Nous vous répondrons rapidement avec le programme de nos ateliers.');
+            this.reset();
+            return false;
+        });
+        
+        // Au chargement, afficher la page d'accueil
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('accueil');
+        });
+    </script>
+</body>
+</html>
